@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ToolBox Hub — All Tools (Single File)</title>
+<meta name="description" content="ToolBox Hub — many handy in-browser tools in one file. Owner: Rajesh Sodari" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --accent:#38bdf8; --accent2:#8b5cf6;
+    --muted:#94a3b8; --ok:#34d399; --ring:#fbbf24;
+    --surface:#071124;
+  }
+  [data-theme="light"]{
+    --bg:#f6f8fb; --card:#fff; --accent:#0ea5e9; --accent2:#6366f1;
+    --muted:#475569; --ok:#16a34a; --ring:#f59e0b; --surface:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;background:var(--bg);color:var(--muted);-webkit-font-smoothing:antialiased}
+  .container{max-width:1200px;margin:0 auto;padding:1rem}
+  header{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;padding:1rem;border-radius:10px}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.85rem}
+  .brand img{width:56px;height:56px;border-radius:10px}
+  h1{margin:0;font-size:1.3rem}
+  .subtitle{opacity:.95;font-size:.9rem}
+  nav{margin-top:1rem}
+  .nav-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+  .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.06);color:white;padding:.5rem .9rem;border-radius:999px;cursor:pointer;font-weight:700}
+  [data-theme="light"] .pill{background:transparent;color:var(--muted)}
+  main{padding:1rem 0}
+  section{display:none;background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);margin:1rem 0}
+  section.active{display:block}
+  h2{margin:0 0 .5rem;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,.04)}
+  label{display:block;margin:.5rem 0 .2rem}
+  input,select,textarea,button{font:inherit}
+  input[type="text"],input[type="number"],input[type="file"],select,textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:inherit}
+  .tool-btn{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:white;padding:.6rem .9rem;border-radius:8px;cursor:pointer;font-weight:700}
+  .result{margin-top:.6rem;font-weight:700;color:var(--muted)}
+  .thumb{max-width:100%;border-radius:8px;margin-top:.5rem;display:block}
+  .muted{color:var(--muted)}
+  footer{margin-top:1rem;padding:1rem;text-align:center;color:var(--muted)}
+  /* accessibility focus */
+  :focus{outline:3px solid var(--ring);outline-offset:3px}
+  @media(max-width:640px){ .header-inner{flex-direction:column;align-items:flex-start} }
+</style>
+</head>
+<body data-theme="dark">
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;">Skip to main</a>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/80" alt="ToolBox Hub logo">
+        <div>
+          <h1>ToolBox Hub — Super Toolbox</h1>
+          <div class="subtitle">Owner: <strong>Rajesh Sodari</strong> — In-browser tools</div>
+        </div>
+      </div>
+      <div>
+        <button id="themeBtn" class="pill" title="Toggle theme">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-row" role="navigation" aria-label="Main navigation">
+      <button class="pill" data-target="tools" aria-pressed="true">All Tools</button>
+      <button class="pill" data-target="pdf" aria-pressed="false">PDF & Photo</button>
+      <button class="pill" data-target="calc" aria-pressed="false">Calculators</button>
+      <button class="pill" data-target="text" aria-pressed="false">Text & Utils</button>
+      <button class="pill" data-target="fun" aria-pressed="false">Fun</button>
+    </div>
+  </nav>
+
+  <main id="main" class="container" role="main">
+    <!-- Single-page "menu" listing all features as big cards -->
+    <section id="tools" class="active">
+      <h2>All Tools (click a card to open)</h2>
+      <div class="grid" id="menuGrid">
+        <!-- each card opens an expanded view below via JS -->
+        <div class="card" tabindex="0" data-tool="pdf2img">
+          <h3>PDF → Images</h3>
+          <p class="muted">Export PDF pages to PNG (client-side)</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="img2pdf">
+          <h3>Images → PDF</h3>
+          <p class="muted">Combine images into PDF</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="mergepdf">
+          <h3>Merge PDFs</h3>
+          <p class="muted">Merge multiple PDFs</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="splitpdf">
+          <h3>Split PDF</h3>
+          <p class="muted">Extract pages / ranges</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="ocr">
+          <h3>OCR (Extract text)</h3>
+          <p class="muted">Extract text from images (Tesseract)</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="resizeimg">
+          <h3>Resize / Convert Image</h3>
+          <p class="muted">Change dimensions & format</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="compressimg">
+          <h3>Compress Image</h3>
+          <p class="muted">Reduce file size (JPEG quality)</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="watermark">
+          <h3>Add Watermark</h3>
+          <p class="muted">Brand your photos</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="qrgen">
+          <h3>QR Code Generator</h3>
+          <p class="muted">Create QR codes</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="qrscan">
+          <h3>QR Scanner</h3>
+          <p class="muted">Scan with your camera</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="bmi">
+          <h3>BMI Calculator</h3>
+          <p class="muted">Health quick-check</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="emi">
+          <h3>EMI Calculator</h3>
+          <p class="muted">Loan monthly payment</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="agecalc">
+          <h3>Age Calculator</h3>
+          <p class="muted">Calculate age from DOB</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="discount">
+          <h3>Discount & Profit</h3>
+          <p class="muted">Compute discount, margin</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="currency">
+          <h3>Currency Converter (manual rate)</h3>
+          <p class="muted">Enter rate; convert</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="wordcount">
+          <h3>Word Counter</h3>
+          <p class="muted">Words, characters, read time</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="case">
+          <h3>Case Converter</h3>
+          <p class="muted">UPPER / lower / Capitalize</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="pwgen">
+          <h3>Password Generator</h3>
+          <p class="muted">Strong random passwords</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="meme">
+          <h3>Meme Generator</h3>
+          <p class="muted">Top / bottom text</p>
+        </div>
+
+        <div class="card" tabindex="0" data-tool="love">
+          <h3>Love Meter</h3>
+          <p class="muted">Just for fun</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PDF & Photo expanded panel (single unified area shown when user clicks a card) -->
+    <section id="pdf" aria-hidden="true">
+      <h2>PDF & Photo Tools</h2>
+      <div id="pdfArea">
+        <!-- PDF → Images -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>PDF → Images (PNG)</h3>
+          <label>Select PDF</label>
+          <input type="file" id="pdfFile" accept="application/pdf" />
+          <div style="margin-top:.5rem">
+            <button class="tool-btn" onclick="handlePdfToImgs()">Convert</button>
+          </div>
+          <div id="pdfImgs" class="result" aria-live="polite"></div>
+        </div>
+
+        <!-- Images → PDF -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>Images → PDF</h3>
+          <label>Select images (multiple)</label>
+          <input type="file" id="imgsToPdf" accept="image/*" multiple />
+          <div style="margin-top:.5rem">
+            <button class="tool-btn" onclick="handleImgsToPdf()">Make PDF</button>
+          </div>
+          <div id="imgsToPdfOut" class="result"></div>
+        </div>
+
+        <!-- Merge PDFs -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>Merge PDFs</h3>
+          <label>Select PDFs</label>
+          <input type="file" id="mergeFiles" accept="application/pdf" multiple />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="handleMerge()">Merge</button></div>
+          <div id="mergeOut" class="result"></div>
+        </div>
+
+        <!-- OCR (note: large lib) -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>OCR — Extract Text (image)</h3>
+          <label>Select image</label>
+          <input type="file" id="ocrFile" accept="image/*" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="handleOCR()">Extract</button></div>
+          <div id="ocrOut" class="result" aria-live="polite"></div>
+          <div class="muted" style="margin-top:.4rem">Uses Tesseract (loaded on demand)</div>
+        </div>
+
+        <!-- Resize / Convert -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>Resize & Convert</h3>
+          <label>Select image</label>
+          <input type="file" id="resizeFile" accept="image/*" />
+          <div style="display:flex;gap:.5rem;margin-top:.5rem">
+            <input type="number" id="rWidth" placeholder="Width px" />
+            <input type="number" id="rHeight" placeholder="Height px" />
+          </div>
+          <label>Format</label>
+          <select id="rFormat">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WEBP</option>
+          </select>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="handleResize()">Resize & Download</button></div>
+          <div id="resizeOut" class="result"></div>
+        </div>
+
+        <!-- Watermark -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>Add Watermark</h3>
+          <label>Select image</label>
+          <input type="file" id="wmFile" accept="image/*" />
+          <label>Text</label>
+          <input type="text" id="wmText" placeholder="© Rajesh Sodari" />
+          <label>Position</label>
+          <select id="wmPos">
+            <option value="bottom-right">Bottom right</option>
+            <option value="bottom-left">Bottom left</option>
+            <option value="top-right">Top right</option>
+            <option value="top-left">Top left</option>
+            <option value="center">Center</option>
+          </select>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="handleWatermark()">Apply</button></div>
+          <div id="wmOut" class="result"></div>
+        </div>
+
+        <!-- Filters preview -->
+        <div style="margin-bottom:1rem" class="card">
+          <h3>Photo Filters (preview)</h3>
+          <label>Select image</label>
+          <input type="file" id="fltFile" accept="image/*" />
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem">
+            <div>
+              <label>Grayscale</label>
+              <input type="range" id="fGray" min="0" max="100" value="0" />
+            </div>
+            <div>
+              <label>Sepia</label>
+              <input type="range" id="fSep" min="0" max="100" value="0" />
+            </div>
+            <div>
+              <label>Brightness</label>
+              <input type="range" id="fBri" min="50" max="150" value="100" />
+            </div>
+            <div>
+              <label>Contrast</label>
+              <input type="range" id="fCon" min="50" max="150" value="100" />
+            </div>
+          </div>
+          <div style="margin-top:.6rem">
+            <canvas id="fltCanvas" style="max-width:100%;border-radius:8px"></canvas>
+          </div>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="downloadFilter()">Download Filtered</button></div>
+          <div id="fltOut" class="result"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Calculators -->
+    <section id="calc" aria-hidden="true">
+      <h2>Calculators</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>BMI</h3>
+          <label>Weight (kg)</label><input type="number" id="c_bmi_w" />
+          <label>Height (cm)</label><input type="number" id="c_bmi_h" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="calcBMI()">Calculate</button></div>
+          <div id="c_bmi_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>EMI</h3>
+          <label>Principal</label><input type="number" id="c_emi_p" />
+          <label>Annual rate (%)</label><input type="number" id="c_emi_r" />
+          <label>Months</label><input type="number" id="c_emi_n" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="calcEMI2()">Calculate</button></div>
+          <div id="c_emi_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Age from DOB</h3>
+          <label>Date of birth</label><input type="date" id="c_age_dob" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="calcAge()">Get Age</button></div>
+          <div id="c_age_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Discount / Profit</h3>
+          <label>Original price</label><input type="number" id="c_orig" />
+          <label>Sale price</label><input type="number" id="c_sale" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="calcDiscount()">Calc</button></div>
+          <div id="c_disc_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Currency (manual)</h3>
+          <label>Amount</label><input type="number" id="c_amt" />
+          <label>Exchange rate (target per source)</label><input type="number" id="c_rate" placeholder="e.g., 0.012 for INR→USD" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="convertCurrencyManual()">Convert</button></div>
+          <div id="c_cur_out" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Text & Utilities -->
+    <section id="text" aria-hidden="true">
+      <h2>Text & Utilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Word Counter</h3>
+          <label>Text</label>
+          <textarea id="t_wc" rows="5" placeholder="Paste text..."></textarea>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="wcCalc()">Count</button></div>
+          <div id="t_wc_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Case Converter</h3>
+          <label>Text</label>
+          <textarea id="t_case" rows="5" placeholder="Type text..."></textarea>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem">
+            <button class="tool-btn" onclick="toUppercase()">UPPER</button>
+            <button class="tool-btn" onclick="toLowercase()">lower</button>
+            <button class="tool-btn" onclick="capitalizeText()">Capitalize</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Text-to-Speech</h3>
+          <label>Text</label>
+          <textarea id="t_tts" rows="4"></textarea>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="ttsSpeak()">Speak</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Password Generator</h3>
+          <label>Length</label><input type="number" id="pw_len" value="16" min="4" max="128" />
+          <label><input type="checkbox" id="pw_lower" checked /> lower</label>
+          <label><input type="checkbox" id="pw_upper" checked /> UPPER</label>
+          <label><input type="checkbox" id="pw_nums" checked /> numbers</label>
+          <label><input type="checkbox" id="pw_sym" /> symbols</label>
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="generatePassword()">Generate</button></div>
+          <div id="pw_out" class="result"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Fun -->
+    <section id="fun" aria-hidden="true">
+      <h2>Fun</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Meme Generator</h3>
+          <label>Select image</label><input type="file" id="meme_img" accept="image/*" />
+          <label>Top text</label><input type="text" id="meme_top" />
+          <label>Bottom text</label><input type="text" id="meme_bot" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="makeMeme()">Create</button></div>
+          <div id="meme_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Love Meter</h3>
+          <label>Your name</label><input id="love_a" type="text" />
+          <label>Partner name</label><input id="love_b" type="text" />
+          <div style="margin-top:.5rem"><button class="tool-btn" onclick="calcLove()">Calculate</button></div>
+          <div id="love_out" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h3>Dice Roll & Coin Toss</h3>
+          <div style="display:flex;gap:.5rem">
+            <button class="tool-btn" onclick="rollDice()">Roll Dice</button>
+            <button class="tool-btn" onclick="tossCoin()">Toss Coin</button>
+          </div>
+          <div id="rnd_out" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 ToolBox Hub — Owner: <strong>Rajesh Sodari</strong>
+  </footer>
+
+  <!-- External Libs (loaded on demand where possible) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://unpkg.com/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+
+  <script>
+  // Basic navigation: switch "panels"
+  (function(){
+    const navBtns = document.querySelectorAll('.nav-row .pill');
+    navBtns.forEach(b=>{
+      b.addEventListener('click', ()=> {
+        document.querySelectorAll('.nav-row .pill').forEach(x=>x.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed','true');
+        const target=b.getAttribute('data-target');
+        document.querySelectorAll('main section').forEach(s=>{
+          if(s.id===target){ s.classList.add('active'); s.removeAttribute('aria-hidden'); }
+          else { s.classList.remove('active'); s.setAttribute('aria-hidden','true'); }
+        });
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+
+    // also open cards from menu
+    document.getElementById('menuGrid').addEventListener('click', (e)=>{
+      const card = e.target.closest('.card');
+      if(!card) return;
+      const tool = card.dataset.tool;
+      // map tool to section + focus a component
+      const map = {
+        pdf2img: 'pdf',
+        img2pdf: 'pdf',
+        mergepdf:'pdf',
+        splitpdf:'pd
